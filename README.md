@@ -89,7 +89,7 @@ python code/03-eval/w7_eval_lab.py                 # 50 条评测 + RAGAS 三指
 | 精确编号 | CVE 元数据过滤（正则 → 锁定文档） | 元数据只做过滤、不做语义排序：「CVE-2024-10010 是 Linux 内核漏洞吗」会被「Linux 内核」语义词压掉编号，过滤后锁回正确文档 → 5 条诱导题 5/5；不在语料里的编号不触发过滤，交给阈值拒答 |
 | 评测 | RAGAS 0.4.4 三指标 + 自建判分 + 拒答/引用/延迟/成本 | RAGAS 评「是否忠实上下文 / 相关块是否排前 / 是否切题」，自建判分给业务口径的「答对没」。用 `single_turn_ascore` 逐条打分而不是 `evaluate()`：同一进程多次 `asyncio.run` 会 `Event loop is closed`，且判官模型偶发判 `nan`，需要重试并计数；`ResponseRelevancy(strictness=1)` 规避不支持 `n>1` |
 
-## 5. 已知局限（面试我也会主动说）
+## 5. 已知局限
 
 1. **没有 HTTP 接口、未容器化**：全是实验脚本直调函数；容器编排方案只有设计、没实跑；
 2. **语料只有 20 篇 / 88 块**，且是虚构样例：结论是流程与方法的验证，不是对真实漏洞库效果的承诺；
@@ -104,15 +104,15 @@ python code/03-eval/w7_eval_lab.py                 # 50 条评测 + RAGAS 三指
 ```
 .
 ├── code/
-│   ├── 01-mini-rag/         W4 解析/分块/父子块实验
-│   ├── 02-hybrid-rerank/    W5 向量库+BM25+RRF；W6 rerank+拒答+引用
-│   └── 03-eval/             W7 50 条评测 + RAGAS + 消融；w7_ragas.json / w7_raw.json 为断点续跑缓存
+│   ├── 01-mini-rag/         阶段一 · 文档解析与分块
+│   ├── 02-hybrid-rerank/    阶段二 · 向量库 + BM25 + RRF；阶段三 · Rerank + 拒答 + 引用
+│   └── 03-eval/             阶段四 · 50 条评测 + RAGAS + 消融；w7_ragas.json / w7_raw.json 为断点续跑缓存
 ├── data/
 │   ├── docs/                20 篇样例语料（88 块）
 │   ├── eval_questions.csv   50 条评测集（question / ground_truth / relevant_source / type）
 │   └── make_corpus.py       语料生成脚本
 ├── docs/
-│   ├── experiment-notes/    W4~W7 四份实验笔记（数字、踩坑、结论）
+│   ├── experiment-notes/    四份实验笔记（数字、踩坑、结论）
 │   └── GLOSSARY.md          术语表
 └── requirements.txt
 ```

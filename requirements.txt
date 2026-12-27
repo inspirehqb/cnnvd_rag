@@ -1,0 +1,19 @@
+# 基础
+openai>=1.40
+python-dotenv>=1.0
+numpy>=1.26
+rank-bm25>=0.2.2
+jieba>=0.42
+
+# 向量库：pgserver 自带 PostgreSQL 16.2 + pgvector 0.6.2（需 Linux/macOS 均可，Windows 见其文档）
+pgserver>=0.1.4
+psycopg[binary]>=3.1
+
+# rerank（本地 CPU cross-encoder）
+torch>=2.2
+transformers>=4.40
+
+# 评测（阶段四用的三个指标类 + LangChain 包装）
+ragas==0.4.4
+datasets>=2.18
+langchain-openai>=0.2

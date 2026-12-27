@@ -1,0 +1,23 @@
+# 密钥与本地环境
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 本地数据与缓存（体积大、可重建）
+.pgdata/
+.pgdata_*/
+.embed_cache.json
+*.log
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
